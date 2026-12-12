@@ -113,15 +113,43 @@
         let tokens = JSON.parse(localStorage.getItem('nudie_tokens') || '[]');
         let selectedStyle = 'nude';
         let base64Image = '';
-        let availableStyles = [];
 
-        // روابط صور حقيقية ومميزة لكل مظهر
-        const fallbackStyles = [
-            { id: 'nude', name: 'Nude', image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=300&h=400&fit=crop' },
-            { id: 'athletic', name: 'Athletic', image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=300&h=400&fit=crop' },
-            { id: 'casual', name: 'Casual', image: 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=300&h=400&fit=crop' },
-            { id: 'office', name: 'Office', image: 'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=300&h=400&fit=crop' },
-            { id: 'party', name: 'Party', image: 'https://images.unsplash.com/photo-1566206091558-7f218b696731?w=300&h=400&fit=crop' }
+        // جميع المظاهر الحقيقية والروابط المستخرجة من الموقع
+        const availableStyles = [
+            { id: 'nude', name: 'Nude', image: 'https://cdn.nudie.app/char-thumbnails/v395798/nude.jpg' },
+            { id: 'casual_everyday', name: 'Casual', image: 'https://cdn.nudie.app/char-thumbnails/v500002/casual_everyday.jpg' },
+            { id: 'athletic_wear', name: 'Athletic', image: 'https://cdn.nudie.app/char-thumbnails/v395798/athletic_wear.jpg' },
+            { id: 'summer_casual', name: 'Summer', image: 'https://cdn.nudie.app/char-thumbnails/v395798/summer_casual.jpg' },
+            { id: 'tube_top_ribbed', name: 'Tube Top', image: 'https://cdn.nudie.app/char-thumbnails/v395798/tube_top_ribbed.jpg' },
+            { id: 'sundress', name: 'Sundress', image: 'https://cdn.nudie.app/char-thumbnails/v500002/sundress.jpg' },
+            { id: 'office_secretary', name: 'Office', image: 'https://cdn.nudie.app/char-thumbnails/v395798/office_secretary.jpg' },
+            { id: 'night_out', name: 'Clubwear', image: 'https://cdn.nudie.app/char-thumbnails/v500002/night_out.jpg' },
+            { id: 'cocktail_dress', name: 'Cocktail', image: 'https://cdn.nudie.app/char-thumbnails/v500002/cocktail_dress.jpg' },
+            { id: 'evening_gown', name: 'Evening', image: 'https://cdn.nudie.app/char-thumbnails/v500002/evening_gown.jpg' },
+            { id: 'bikini', name: 'Bikini', image: 'https://cdn.nudie.app/char-thumbnails/v500002/bikini.jpg' },
+            { id: 'lingerie', name: 'Lingerie', image: 'https://cdn.nudie.app/char-thumbnails/v500002/lingerie.jpg' },
+            { id: 'wet_tshirt', name: 'Wet T-Shirt', image: 'https://cdn.nudie.app/char-thumbnails/v395798/wet_tshirt.jpg' },
+            { id: 'cheerleader_uniform', name: 'Cheerleader', image: 'https://cdn.nudie.app/char-thumbnails/v395798/cheerleader_uniform.jpg' },
+            { id: 'prep_school_uniform', name: 'Prep School', image: 'https://cdn.nudie.app/char-thumbnails/v395798/prep_school_uniform.jpg' },
+            { id: 'classic_french_maid', name: 'French Maid', image: 'https://cdn.nudie.app/char-thumbnails/v395798/classic_french_maid.jpg' },
+            { id: 'sexy_halloween_nurse', name: 'Halloween Nurse', image: 'https://cdn.nudie.app/char-thumbnails/v395798/sexy_halloween_nurse.jpg' },
+            { id: 'sexy_police_uniform', name: 'Police', image: 'https://cdn.nudie.app/char-thumbnails/v395798/sexy_police_uniform.jpg' },
+            { id: 'bunny_costume', name: 'Bunny Costume', image: 'https://cdn.nudie.app/char-thumbnails/v395798/bunny_costume.jpg' },
+            { id: 'sexy_witch_dress', name: 'Sexy Witch', image: 'https://cdn.nudie.app/char-thumbnails/v395798/sexy_witch_dress.jpg' },
+            { id: 'sexy_santa_dress', name: 'Sexy Santa', image: 'https://cdn.nudie.app/char-thumbnails/v395798/sexy_santa_dress.jpg' },
+            { id: 'pirate_wench_corset', name: 'Pirate Wench', image: 'https://cdn.nudie.app/char-thumbnails/v395798/pirate_wench_corset.jpg' },
+            { id: 'sexy_angel_babydoll', name: 'Angel Babydoll', image: 'https://cdn.nudie.app/char-thumbnails/v395798/sexy_angel_babydoll.jpg' },
+            { id: 'cowgirl_denim_western', name: 'Cowgirl Denim', image: 'https://cdn.nudie.app/char-thumbnails/v395798/cowgirl_denim_western.jpg' },
+            { id: 'sheer_bodysuit', name: 'Sheer Bodysuit', image: 'https://cdn.nudie.app/char-thumbnails/v395798/sheer_bodysuit.jpg' },
+            { id: 'babydoll', name: 'Babydoll', image: 'https://cdn.nudie.app/char-thumbnails/v395798/babydoll.jpg' },
+            { id: 'topless_domestic_apron', name: 'Apron', image: 'https://cdn.nudie.app/char-thumbnails/v500001/topless_domestic_apron.jpg' },
+            { id: 'garter_suspender_set', name: 'Garter Set', image: 'https://cdn.nudie.app/char-thumbnails/v395798/garter_suspender_set.jpg' },
+            { id: 'sheer_fishnet_bodysuit', name: 'Fishnet', image: 'https://cdn.nudie.app/char-thumbnails/v395798/sheer_fishnet_bodysuit.jpg' },
+            { id: 'shiny_latex_catsuit', name: 'Latex Catsuit', image: 'https://cdn.nudie.app/char-thumbnails/v395798/shiny_latex_catsuit.jpg' },
+            { id: 'bondage_harness', name: 'Harness', image: 'https://cdn.nudie.app/char-thumbnails/v395798/bondage_harness.jpg' },
+            { id: 'leather_femdom_harness', name: 'Femdom', image: 'https://cdn.nudie.app/char-thumbnails/v395798/leather_femdom_harness.jpg' },
+            { id: 'dominatrix', name: 'Dominatrix', image: 'https://cdn.nudie.app/char-thumbnails/v395798/dominatrix.jpg' },
+            { id: 'custom', name: 'Custom', image: 'https://cdn.nudie.app/char-thumbnails/v395798/custom.jpg' }
         ];
 
         function switchTab(tabName, el) {
@@ -156,29 +184,6 @@
             } catch (e) { text.innerText = 'خطأ'; }
         }
 
-        async function fetchStyles() {
-            try {
-                const res = await fetch(`${API_BASE}/api/styles`, { headers: getHeaders() });
-                if (res.ok) {
-                    const data = await res.json();
-                    availableStyles = Array.isArray(data) ? data : (data.styles || []);
-                }
-                // إذا كان الـ API فاضي أو مفيش صور، نستخدم الصور الاحتياطية
-                if (!availableStyles || availableStyles.length === 0) {
-                    availableStyles = fallbackStyles;
-                } else {
-                    // تأكد إن كل مظهر ليه صورة، لو مفيش نستخدم الصورة الاحتياطية اللي ليه
-                    availableStyles = availableStyles.map(apiStyle => {
-                        const fb = fallbackStyles.find(f => f.id === apiStyle.id) || fallbackStyles[0];
-                        return { ...fb, ...apiStyle, image: apiStyle.image || fb.image };
-                    });
-                }
-            } catch (e) {
-                availableStyles = fallbackStyles;
-            }
-            renderStyles();
-        }
-
         function renderStyles() {
             const container = document.getElementById('stylesContainer');
             container.innerHTML = '';
@@ -190,8 +195,7 @@
                     div.classList.add('active');
                     selectedStyle = style.id;
                 };
-                let imgUrl = style.image || style.thumbnail || `https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=300&h=400&fit=crop`;
-                div.innerHTML = `<img src="${imgUrl}"><span>${style.name || style.id}</span>`;
+                div.innerHTML = `<img src="${style.image}"><span>${style.name}</span>`;
                 container.appendChild(div);
             });
         }
@@ -221,7 +225,6 @@
             progBar.style.display = 'block'; progFill.style.width = '10%'; loader.style.display = 'flex';
 
             try {
-                // بناء البايلود بإرسال الـ style_id المختار
                 const payload = { 
                     images: [{ image: base64Image, style_id: selectedStyle }], 
                     style_id: selectedStyle 
@@ -341,7 +344,7 @@
             renderTokens(); fetchCredits();
         }
 
-        window.onload = () => { fetchCredits(); fetchStyles(); };
+        window.onload = () => { fetchCredits(); renderStyles(); };
     </script>
 </body>
 </html>
