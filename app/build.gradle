@@ -1,0 +1,16 @@
+apply plugin: 'com.android.application'
+android {
+    namespace 'com.mohamed.nudieapp'
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.mohamed.nudieapp"
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName "4.0"
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
